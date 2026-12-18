@@ -221,9 +221,10 @@ If you have not connected your existing repository, first create a public GitHub
 On GitHub: Repository > Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save. Wait for deployment.
 
 Submit your actual two links:
+## Project Links
 
-- Live site: https://YOUR-USERNAME.github.io/YOUR-REPO/
-- Public source: https://github.com/YOUR-USERNAME/YOUR-REPO
+- Live website: https://sevviliyan0114.github.io/A18-Citra-Co/
+- GitHub repository: https://github.com/sevviliyan0114/A18-Citra-Co
 
 Visit /shop.html and /studio.html as well as the root URL. The links above are placeholders; you need to substitute your actual username and repository name. The repository is not created or deployed by this ZIP.
 
