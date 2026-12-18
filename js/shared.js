@@ -312,60 +312,40 @@ closeMenu();
 // Keyboard accessibility for shopping bag and navigation
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
+  const bagIsOpen = drawer.classList.contains("is-open");
 
-  if (drawer.classList.contains("is-open")) {
-    closeBag();
-  } else if (!mobileMenu.hidden) {
-    closeMenu();
-    menuButton.focus();
+  // Close the shopping bag or mobile menu
+  if (event.key === "Escape") {
+    if (bagIsOpen) {
+      closeBag();
+    } else if (!mobileMenu.hidden) {
+      closeMenu();
+      menuButton.focus();
+    }
+
+    return;
+  }
+
+  // Keep keyboard focus inside the open shopping bag
+  if (event.key === "Tab" && bagIsOpen) {
+    const focusable = [...drawer.querySelectorAll(
+      "button:not([disabled]), a[href]"
+    )].filter((element) => element.getClientRects().length > 0);
+
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!drawer.contains(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
-
-// Back-to-top button
-
-window.addEventListener(
-  "scroll",
-  () => {
-    $("#back-top").hidden = window.scrollY < 400;
-  },
-  { passive: true },
-);
-
-$("#back-top").addEventListener("click", () =>
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  }),
-);
-
-// Dynamic footer year
-
-$("#year").textContent = new Date().getFullYear();
-
-// Render shopping bag on page load
-
-renderBag();
-
-// Reveal sections when they enter the viewport
-
-if (
-  "IntersectionObserver" in window &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-  const reveal = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          reveal.unobserve(entry.target);
-        }
-      }),
-    { threshold: 0.08 },
-  );
-
-  $$("[data-reveal]").forEach((section) => {
-    section.classList.add("will-reveal");
-    reveal.observe(section);
-  });
-}
