@@ -1,0 +1,14 @@
+{
+  "name": "a18-citra-co",
+  "version": "1.0.0",
+  "description": "Uki Assignment 2: Citra & Co.",
+  "scripts": {
+    "build": "tailwindcss -c js/tailwind-config.js -i tailwind-input.css -o tailwind.css --minify",
+    "watch": "tailwindcss -c js/tailwind-config.js -i tailwind-input.css -o tailwind.css --watch"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "private": true
+}

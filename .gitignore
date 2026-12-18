@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+
+# Reference screenshots are local comparison files, not website assets.
+images/reference/
