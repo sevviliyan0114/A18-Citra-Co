@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio | Citra &amp; Co.</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="tailwind.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/shared.js" defer></script>
+    <script src="js/studio.js" defer></script>
+  </head>
+  <body class="bg-white text-ink font-sans">
+    <header class="border-b border-stone-100 bg-white">
+      <div class="shell flex items-center justify-between gap-4 py-5">
+        <a
+          href="index.html"
+          class="flex items-center gap-3"
+          aria-label="Citra and Co Home"
+          ><span class="logo">C&amp;</span
+          ><span class="brand hidden sm:block"
+            >CITRA<br /><span class="text-citrus">&amp; CO.</span></span
+          ></a
+        >
+        <nav
+          class="hidden lg:flex items-center gap-5"
+          aria-label="Main navigation"
+        >
+          <a href="index.html" class="nav-link">Home</a
+          ><a href="shop.html" class="nav-link">Shop</a
+          ><a href="index.html#collections" class="nav-link">Collections</a
+          ><a href="index.html#journal" class="nav-link">Journal</a
+          ><a href="index.html#about" class="nav-link">About</a
+          ><a href="studio.html" class="nav-link active" aria-current="page"
+            >Studio</a
+          >
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="studio.html#booking" class="nav-link hidden lg:block"
+            >Book a visit</a
+          >
+          <button id="open-bag" class="bag-button" type="button">
+            ● Bag ( <span data-bag-count>0</span> )
+          </button>
+          <button
+            id="menu-toggle"
+            class="lg:hidden icon-button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            type="button"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <nav
+        id="mobile-menu"
+        class="lg:hidden bg-mist px-6 py-4 space-y-4"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a href="index.html" class="nav-link">Home</a
+        ><a href="shop.html" class="nav-link">Shop</a
+        ><a href="index.html#collections" class="nav-link">Collections</a
+        ><a href="index.html#journal" class="nav-link">Journal</a
+        ><a href="index.html#about" class="nav-link">About</a
+        ><a href="studio.html" class="nav-link active" aria-current="page"
+          >Studio</a
+        ><a href="studio.html#booking" class="nav-link">Book a visit</a>
+      </nav>
+    </header>
+    <main>
+      <section class="bg-sand">
+        <div class="shell grid lg:grid-cols-5 gap-10 py-12">
+          <div class="lg:col-span-3">
+            <p class="eyebrow mb-5">
+              <a href="index.html">Home</a> /
+              <span class="text-citrus">Studio</span>
+            </p>
+            <h1>
+              Visit our studio<br /><span class="text-citrus"
+                >In the hills of Kandy</span
+              >
+            </h1>
+            <p class="muted my-5 max-w-lg">
+              Come by for tea, browse seconds at studio prices, or book a
+              private pottery session for two. We keep the kettle warm.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn" href="#booking">Book a visit</a
+              ><a class="btn outline" href="#faq">Questions</a>
+            </div>
+          </div>
+          <aside class="lg:col-span-2 bg-white rounded shadow-md p-6">
+            <div class="flex items-center justify-between gap-4">
+              <h2>Opening hours</h2>
+              <span id="hours-status" class="status"></span>
+            </div>
+            <p id="hours-note" class="muted text-sm my-3"></p>
+            <div id="hours-list" class="space-y-1"></div>
+            <p class="text-xs muted mt-5">Kandy, Sri Lanka · Open Thu–Sun</p>
+          </aside>
+        </div>
+      </section>
+      <section class="shell py-12" data-reveal>
+        <h2 class="mb-7">
+          Ways to <span class="text-citrus">spend the afternoon</span>
+        </h2>
+        <div class="grid md:grid-cols-3 gap-5">
+          <button
+            class="experience-card feature text-left"
+            data-experience="visit"
+          >
+            <p class="eyebrow">Drop in</p>
+            <h3 class="text-citrus mt-3">Studio visit</h3>
+            <p class="muted my-3">
+              Tea, a tour of the kiln room and first pick of seconds.
+            </p>
+            <p class="eyebrow">Free · 45 min</p>
+          </button>
+          <button
+            class="experience-card feature featured text-left"
+            data-experience="pottery"
+          >
+            <p class="eyebrow">Most loved</p>
+            <h3 class="text-citrus mt-3">Pottery for two</h3>
+            <p class="muted my-3">
+              Throw your own cups on the wheel. We glaze and post them to you.
+            </p>
+            <p class="eyebrow">$90 for two · 2 hrs</p>
+          </button>
+          <button
+            class="experience-card feature text-left"
+            data-experience="styling"
+          >
+            <p class="eyebrow">One to one</p>
+            <h3 class="text-citrus mt-3">Styling session</h3>
+            <p class="muted my-3">
+              Bring photos of your room and we'll build a still life together.
+            </p>
+            <p class="eyebrow">$35 per guest · 1 hr</p>
+          </button>
+        </div>
+      </section>
+      <section id="booking" class="grid lg:grid-cols-5">
+        <div class="lg:col-span-3 bg-mist px-6 md:px-12 py-10">
+          <p class="eyebrow text-citrus">Bookings</p>
+          <h2 class="mt-3">Reserve your visit</h2>
+          <p class="muted mt-3 mb-7">
+            We're open Thursday to Sunday. Fields marked * are required.
+          </p>
+          <form id="booking-form" class="grid sm:grid-cols-2 gap-5" novalidate>
+            <div class="form-field sm:col-span-2">
+              <label for="name" class="eyebrow">Full name *</label
+              ><input id="name" name="name" class="field" autocomplete="name" />
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="email" class="eyebrow">Email *</label
+              ><input
+                id="email"
+                name="email"
+                class="field"
+                type="email"
+                autocomplete="email"
+              />
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="phone" class="eyebrow">Phone</label
+              ><input
+                id="phone"
+                name="phone"
+                class="field"
+                type="tel"
+                placeholder="+94 7X XXX XXXX"
+                autocomplete="tel"
+              />
+              <p class="field-error" id="phone-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="experience" class="eyebrow">Experience *</label
+              ><select id="experience" name="experience" class="field">
+                <option value="">Choose one…</option>
+                <option value="visit">Studio visit (Free)</option>
+                <option value="pottery">Pottery for two ($90)</option>
+                <option value="styling">Styling session ($35 per guest)</option>
+              </select>
+              <p
+                class="field-error"
+                id="experience-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="form-field">
+              <label for="guests" class="eyebrow">Guests *</label
+              ><input
+                id="guests"
+                name="guests"
+                class="field"
+                type="number"
+                min="1"
+                max="6"
+                value="1"
+              />
+              <p class="field-error" id="guests-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="date" class="eyebrow">Date *</label
+              ><input id="date" name="date" class="field" type="date" />
+              <p class="field-error" id="date-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="time" class="eyebrow">Time *</label
+              ><select id="time" name="time" class="field">
+                <option value="">Choose a time…</option>
+              </select>
+              <p class="field-error" id="time-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field sm:col-span-2">
+              <label for="message" class="eyebrow"
+                >Anything we should know?</label
+              ><textarea
+                id="message"
+                name="message"
+                rows="4"
+                maxlength="300"
+                class="field"
+              ></textarea>
+              <p class="text-xs text-right muted" id="message-count">0 / 300</p>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </div>
+            <div
+              class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3"
+            >
+              <p class="muted">
+                Total: <strong class="stat" id="booking-total">$0</strong>
+              </p>
+              <button class="btn" type="submit">Confirm booking</button>
+            </div>
+          </form>
+        </div>
+        <aside class="lg:col-span-2 p-7 md:p-10">
+          <div class="flex justify-between items-center">
+            <h2>Your bookings</h2>
+            <span
+              class="bg-citrus text-white px-2 py-1 text-sm"
+              id="booking-count"
+              >0</span
+            >
+          </div>
+          <div id="bookings-list" class="mt-6 space-y-4"></div>
+          <div class="botanical-decoration" aria-hidden="true">❧</div>
+        </aside>
+      </section>
+      <section
+        id="faq"
+        class="shell grid lg:grid-cols-3 gap-8 py-14"
+        data-reveal
+      >
+        <div>
+          <h2>Good to <span class="text-citrus">know</span></h2>
+          <p class="muted my-4">
+            Still wondering about something? Send us a note through the booking
+            form.
+          </p>
+          <button id="faq-toggle" class="text-link">Open all</button>
+        </div>
+        <div class="lg:col-span-2">
+          <article class="faq-item">
+            <button
+              class="faq-question"
+              aria-expanded="true"
+              aria-controls="answer-0"
+            >
+              <span>Do I need to book a studio visit?</span
+              ><span class="faq-icon">×</span>
+            </button>
+            <p class="faq-answer muted" id="answer-0">
+              Walk-ins are always welcome, but booking means we can have tea
+              ready and a seconds shelf set aside for you.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="answer-1"
+            >
+              <span>What happens to the cups I make?</span
+              ><span class="faq-icon">+</span>
+            </button>
+            <p class="faq-answer muted" id="answer-1" hidden>
+              We glaze and fire your cups, then arrange collection or delivery.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="answer-2"
+            >
+              <span>Can I bring children?</span><span class="faq-icon">+</span>
+            </button>
+            <p class="faq-answer muted" id="answer-2" hidden>
+              Children are welcome with an adult during a studio visit.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="answer-3"
+            >
+              <span>How do I cancel or change a booking?</span
+              ><span class="faq-icon">+</span>
+            </button>
+            <p class="faq-answer muted" id="answer-3" hidden>
+              Use Cancel booking in Your bookings, then choose a new date if
+              needed.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="answer-4"
+            >
+              <span>Do you ship internationally?</span
+              ><span class="faq-icon">+</span>
+            </button>
+            <p class="faq-answer muted" id="answer-4" hidden>
+              Contact the studio to ask about available shipping options.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-stone-200">
+      <div
+        class="shell flex flex-col sm:flex-row justify-between gap-5 py-7 eyebrow"
+      >
+        <p>© <span id="year"></span> Citra &amp; Co. — Handmade with warmth</p>
+        <nav class="flex flex-wrap gap-5" aria-label="Footer">
+          <a href="shop.html">Shop</a><a href="studio.html">Studio</a
+          ><a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          ><a href="index.html#privacy">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+    <div id="bag-backdrop" class="scrim" hidden></div>
+    <aside
+      id="bag-drawer"
+      class="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bag-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="flex items-center justify-between border-b p-5">
+        <h2 id="bag-title">Your bag (<span data-bag-count>0</span>)</h2>
+        <button id="close-bag" class="icon-button" aria-label="Close bag">
+          ×
+        </button>
+      </div>
+      <div class="border-b p-5">
+        <p id="shipping-label" class="text-xs mb-2"></p>
+        <progress
+          id="shipping-progress"
+          max="80"
+          value="0"
+          class="w-full"
+        ></progress>
+      </div>
+      <div id="bag-items" class="flex-1 overflow-y-auto px-5"></div>
+      <div class="border-t p-5">
+        <div class="flex justify-between mb-4">
+          <span class="eyebrow">Subtotal</span
+          ><strong id="bag-subtotal" class="text-citrus">$0</strong>
+        </div>
+        <button id="checkout" class="btn w-full">Checkout</button
+        ><button id="continue-shopping" class="text-link w-full mt-4">
+          Continue shopping
+        </button>
+      </div>
+    </aside>
+    <button id="back-top" class="back-top" aria-label="Back to top" hidden>
+      ↑
+    </button>
+    <div
+      id="toasts"
+      class="toasts"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+  </body>
+</html>
