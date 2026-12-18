@@ -65,7 +65,9 @@ function toggleWishlist(id) {
 function addToBag(id, quantity = 1, finish = "") {
   const product = getProduct(id);
 
-  if (!product) return;
+  if (!product || !Number.isSafeInteger(quantity) || quantity < 1) {
+  return;
+}
 
   const existing = bag.find(
     (row) => row.id === id && row.finish === finish,
