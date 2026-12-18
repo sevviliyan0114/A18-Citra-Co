@@ -28,7 +28,10 @@ let bag = storage
   .read("bag")
   .filter(
     (row) =>
-      getProduct(row.id) && Number.isInteger(row.quantity) && row.quantity > 0,
+      row &&
+      getProduct(row.id) &&
+      Number.isSafeInteger(row.quantity) &&
+      row.quantity > 0
   );
 
 let wishlist = storage.read("wishlist").filter((id) => getProduct(id));
